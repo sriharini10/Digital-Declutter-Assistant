@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Maven / Java Build Outputs and Tools
+backend/target/
+backend/apache-maven-*/
+
+# Large test files
+test_scan_folder/large_archive.zip

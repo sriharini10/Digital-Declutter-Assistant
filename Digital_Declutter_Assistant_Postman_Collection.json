@@ -1,0 +1,168 @@
+{
+  "info": {
+    "name": "Digital Declutter Assistant API",
+    "description": "API endpoints for the Digital Declutter Assistant application. Includes endpoints for status checking, scanning directories, fetching files and duplicates, filtering by category, getting cleanup suggestions, and clearing database logs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. API Status Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            ""
+          ]
+        },
+        "description": "Checks if the Spring Boot API is running."
+      },
+      "response": []
+    },
+    {
+      "name": "2. Scan Folder",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/files/scan?folderPath=d:/QSPIDERS/Web%20Technology/Digital_Declutter_Assistant/test_scan_folder",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "files",
+            "scan"
+          ],
+          "query": [
+            {
+              "key": "folderPath",
+              "value": "d:/QSPIDERS/Web Technology/Digital_Declutter_Assistant/test_scan_folder",
+              "description": "The absolute folder path on your Windows machine to scan. Make sure to use forward slashes and standard paths."
+            }
+          ]
+        },
+        "description": "Triggers recursive scanning of a directory, categorizing all files, detecting duplicates, and saving their metadata to the database."
+      },
+      "response": []
+    },
+    {
+      "name": "3. Get All Scanned Files",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/files",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "files"
+          ]
+        },
+        "description": "Retrieves the list of all files scanned and saved in the database."
+      },
+      "response": []
+    },
+    {
+      "name": "4. Get Duplicate Files",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/files/duplicates",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "files",
+            "duplicates"
+          ]
+        },
+        "description": "Retrieves the list of files flagged as duplicates (same name and size, with a higher/newer ID)."
+      },
+      "response": []
+    },
+    {
+      "name": "5. Get Files by Category",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/files/category/Documents",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "files",
+            "category",
+            "Documents"
+          ]
+        },
+        "description": "Retrieves files belonging to a specific category. Supported categories include: Images, Documents, Videos, Audio, Archives, Code Files, Others."
+      },
+      "response": []
+    },
+    {
+      "name": "6. Get Cleanup Suggestions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/files/suggestions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "files",
+            "suggestions"
+          ]
+        },
+        "description": "Retrieves rule-based recommendations for file cleaning (duplicates, large files, old screenshots, temp files)."
+      },
+      "response": []
+    },
+    {
+      "name": "7. Clear Database Logs",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/files/clear",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "files",
+            "clear"
+          ]
+        },
+        "description": "Resets the database by clearing all scanned records."
+      },
+      "response": []
+    }
+  ]
+}
